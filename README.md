@@ -62,11 +62,11 @@ Tasks belong to projects; comments belong to tasks. Deleting a task removes its 
 |---|---|
 | React 18 | Builds the interactive dashboard and forms using component state. |
 | React Router (`react-router-dom`) | Provides client-side route handling and navigation. |
-| Vite | Runs the frontend locally and creates the production bundle. |
+| Vite | Chosen for a quick React development server and a straightforward production build, keeping the frontend setup lightweight. |
 | Node.js 20.19+ and Express 4 | Runs the JavaScript JSON API; async handlers are wrapped for Express 4. The MongoDB memory server dependency requires Node 20.19 or later. |
 | MongoDB and Mongoose | Persist related user, project, task, and comment documents with schemas and indexes. |
 | JWT and bcryptjs | Authenticate API requests and store password hashes rather than plaintext passwords. |
-| Axios | Shares API URL configuration, token headers, and `401` session handling. |
+| Axios | Chosen to centralize API requests so the app can share its base URL and JWT header, and clear the session consistently on `401` responses. |
 | Node test runner and mongodb-memory-server | Test API behavior against a temporary database without a persistent MongoDB setup. |
 
 ## Challenges and solutions
