@@ -51,7 +51,7 @@ Open the URL printed by Vite (usually `http://localhost:5173`). The API listens 
 
 ### Option B: local MongoDB
 
-Copy `server/.env.example` to `server/.env`, ensure MongoDB is running at the configured `MONGO_URI`, and set a private local `JWT_SECRET`. Then run:
+Copy `server/.env.example` to `server/.env`, replace `JWT_SECRET` with a long, private local value, and ensure MongoDB is running at the configured `MONGO_URI`. Keep `server/.env` private; `.env` files are excluded from Git. Then seed and start the API:
 
 ```bash
 cd server
@@ -105,6 +105,15 @@ agent.md                 Architecture and contributor guidance
 
 The browser client calls the Express JSON API. The API verifies JWTs, checks project membership before exposing project data, and stores users, projects, tasks, and comments in MongoDB. Removing a project also removes its tasks and comments.
 
+## Code review artifacts
+
+The repository includes the security review and implementation plan that guided the hardening work:
+
+- [`ISSUES.md`](ISSUES.md) documents the original findings and their status.
+- [`REMEDIATION_PLAN.md`](REMEDIATION_PLAN.md) records the phased remediation plan.
+- [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) lists the materials expected for the training challenge.
+- [`agent.md`](agent.md) describes the architecture, commands, and project-specific engineering rules.
+
 ## Security and project scope
 
 This project began as an intentionally imperfect code-review exercise. The current implementation includes project-scoped authorization, owner checks for project deletion, allowlisted update fields, validated and escaped task search, startup environment checks, restricted CORS origins, generic server errors, and cascading cleanup. The regression suite covers key security and behavior cases.
@@ -128,4 +137,4 @@ Protected endpoints require `Authorization: Bearer <token>`.
 | `GET` | `/api/dashboard` | Get project-scoped task metrics |
 | `GET` | `/api/health` | Check API health |
 
-Task listing accepts `search`, `project`, `status`, `page`, and `limit` query parameters.
+Task listing accepts `search`, `project`, `status`, `page`, and `limit` query parameters. `page` defaults to `1`; `limit` defaults to `50` and is capped at `100`. Results are ordered newest first. Project listing also supports `page` and `limit` with the same defaults and cap.
