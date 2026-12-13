@@ -2,8 +2,17 @@
 
 **A MERN project and task manager with project-scoped access, task comments, and a security-focused API review.**
 
+## Screenshots
+
+![TaskFlow dashboard with project-scoped task metrics, task list, and project workspace](docs/screenshots/dashboard.png)
+
+![TaskFlow task panel with search, project and status filters, task creation, and task status controls](docs/screenshots/tasks.png)
+
+![TaskFlow task comment thread showing team updates and the comment form](docs/screenshots/comments.png)
+
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Problem](#problem)
 - [Features](#features)
 - [Architecture and data model](#architecture-and-data-model)
