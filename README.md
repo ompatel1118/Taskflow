@@ -2,8 +2,6 @@
 
 **A MERN project and task manager with project-scoped access, task comments, and a security-focused API review.**
 
-> Screenshots are not included yet. This environment blocked browser capture, so genuine dashboard, project, task, and comment screenshots still need to be added.
-
 ## Contents
 
 - [Problem](#problem)
